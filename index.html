@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodpanda+ — Food, Pickup, & Reservation</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Customer App Views -->
+    
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="screen active">
+        <div class="splash-content">
+            <div class="panda-icon">🐼</div>
+            <h1 class="splash-title">Foodpanda+</h1>
+            <p class="splash-tagline">Food, Pickup, & Reservation in One App</p>
+            <div class="loading-dots">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Intro Slides -->
+    <div id="intro-slides" class="screen">
+        <div class="intro-container">
+            <div class="intro-slide active" data-slide="0">
+                <div class="intro-icon">🍔</div>
+                <h2>Order food anytime, anywhere</h2>
+                <p>Get your favorite meals delivered right to your doorstep</p>
+            </div>
+            <div class="intro-slide" data-slide="1">
+                <div class="intro-icon">📦</div>
+                <h2>Pickup meals on the go</h2>
+                <p>Schedule your pickup and grab your order when ready</p>
+            </div>
+            <div class="intro-slide" data-slide="2">
+                <div class="intro-icon">🍽️</div>
+                <h2>Reserve your favorite restaurant table instantly</h2>
+                <p>Book a table and enjoy a great dining experience</p>
+            </div>
+            <div class="intro-dots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+            <button class="btn-primary skip-btn" onclick="showLogin()">Skip</button>
+        </div>
+    </div>
+
+    <!-- Login/Signup -->
+    <div id="login-screen" class="screen">
+        <div class="login-container">
+            <div class="login-header">
+                <h1>Welcome to Foodpanda+</h1>
+                <p>Sign in to continue</p>
+            </div>
+            <div class="login-tabs">
+                <button class="tab-btn active" onclick="switchTab('login')">Login</button>
+                <button class="tab-btn" onclick="switchTab('signup')">Sign Up</button>
+            </div>
+            <form class="login-form" id="auth-form">
+                <div id="signup-fields" style="display: none;">
+                    <input type="text" placeholder="Full Name" required>
+                </div>
+                <input type="email" placeholder="Email" required>
+                <input type="tel" placeholder="Phone Number" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit" class="btn-primary btn-full">Continue</button>
+            </form>
+            <div class="social-login">
+                <button class="btn-google" onclick="loginWithGoogle()">
+                    <span>🔍</span> Continue with Google
+                </button>
+            </div>
+            <div class="switch-mode">
+                <p>Restaurant Owner? <a href="#" onclick="showRestaurantLogin()">Login to Dashboard</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Home Screen -->
+    <div id="home-screen" class="screen">
+        <div class="app-header">
+            <div class="header-top">
+                <h1>Foodpanda+</h1>
+                <div class="header-icons">
+                    <span class="icon-btn">🔔</span>
+                    <span class="icon-btn">🛒</span>
+                </div>
+            </div>
+            <div class="search-bar">
+                <span>🔍</span>
+                <input type="text" placeholder="Find food, pickup, or reserve restaurant...">
+            </div>
+            <div class="nav-tabs">
+                <button class="nav-tab active" onclick="switchMode('delivery')">
+                    <span>🏍️</span> Delivery
+                </button>
+                <button class="nav-tab" onclick="switchMode('pickup')">
+                    <span>📦</span> Pickup
+                </button>
+                <button class="nav-tab" onclick="switchMode('reservation')">
+                    <span>🍽️</span> Reservation
+                </button>
+            </div>
+        </div>
+        <div class="content-area">
+            <div class="section">
+                <h2 class="section-title">Featured Restaurants</h2>
+                <div class="restaurant-grid" id="restaurant-list">
+                    <!-- Restaurants will be populated by JS -->
+                </div>
+            </div>
+            <div class="section">
+                <h2 class="section-title">Reservation-Ready Spots</h2>
+                <div class="restaurant-grid" id="reservation-list">
+                    <!-- Reservation restaurants -->
+                </div>
+            </div>
+            <div class="section">
+                <h2 class="section-title">Popular Cuisines</h2>
+                <div class="cuisine-grid">
+                    <div class="cuisine-card">🍕 Italian</div>
+                    <div class="cuisine-card">🍜 Chinese</div>
+                    <div class="cuisine-card">🍛 Pakistani</div>
+                    <div class="cuisine-card">🍔 Fast Food</div>
+                    <div class="cuisine-card">🍣 Japanese</div>
+                    <div class="cuisine-card">🌮 Mexican</div>
+                </div>
+            </div>
+        </div>
+        <div class="bottom-nav">
+            <button class="nav-item active" onclick="showScreen('home-screen')">
+                <span>🏠</span> Home
+            </button>
+            <button class="nav-item" onclick="showScreen('orders-screen')">
+                <span>📋</span> Orders
+            </button>
+            <button class="nav-item" onclick="showScreen('reservations-screen')">
+                <span>📅</span> Reservations
+            </button>
+            <button class="nav-item" onclick="showScreen('profile-screen')">
+                <span>👤</span> Profile
+            </button>
+        </div>
+    </div>
+
+    <!-- Restaurant Detail -->
+    <div id="restaurant-detail" class="screen">
+        <div class="detail-header">
+            <button class="back-btn" onclick="showScreen('home-screen')">←</button>
+            <h2 id="restaurant-name">Restaurant Name</h2>
+        </div>
+        <div class="restaurant-banner">
+            <img id="restaurant-image" src="https://via.placeholder.com/400x200" alt="Restaurant">
+            <div class="restaurant-rating">
+                <span>⭐ 4.5</span>
+                <span>•</span>
+                <span>30-40 min</span>
+            </div>
+        </div>
+        <div class="detail-tabs">
+            <button class="detail-tab active" onclick="switchDetailTab('menu')">Menu</button>
+            <button class="detail-tab" onclick="switchDetailTab('reviews')">Reviews</button>
+            <button class="detail-tab" onclick="switchDetailTab('info')">Info</button>
+            <button class="detail-tab" id="reservation-tab" onclick="switchDetailTab('reservation')">Reservation</button>
+        </div>
+        <div class="detail-content">
+            <div id="menu-content" class="tab-content active">
+                <div id="menu-items">
+                    <!-- Menu items populated by JS -->
+                </div>
+                <div class="cart-footer">
+                    <button class="btn-primary btn-full" onclick="showCheckout()">
+                        View Cart (<span id="cart-count">0</span>)
+                    </button>
+                </div>
+            </div>
+            <div id="reviews-content" class="tab-content">
+                <div class="review-card">
+                    <div class="review-header">
+                        <strong>Ali Ahmed</strong>
+                        <span>⭐⭐⭐⭐⭐</span>
+                    </div>
+                    <p>Great food and fast delivery! Highly recommended.</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <strong>Sara Khan</strong>
+                        <span>⭐⭐⭐⭐</span>
+                    </div>
+                    <p>Good quality food, will order again.</p>
+                </div>
+            </div>
+            <div id="info-content" class="tab-content">
+                <div class="info-item">
+                    <strong>Address:</strong>
+                    <p>123 Main Street, City</p>
+                </div>
+                <div class="info-item">
+                    <strong>Hours:</strong>
+                    <p>Mon-Sun: 11:00 AM - 11:00 PM</p>
+                </div>
+                <div class="info-item">
+                    <strong>Cuisine:</strong>
+                    <p>Italian, Fast Food</p>
+                </div>
+            </div>
+            <div id="reservation-content" class="tab-content">
+                <div class="reservation-form-container">
+                    <h3>Reserve a Table</h3>
+                    <form id="reservation-form" onsubmit="handleReservation(event)">
+                        <div class="form-group">
+                            <label>Date</label>
+                            <input type="date" id="res-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Time</label>
+                            <select id="res-time" required>
+                                <option>12:00 PM</option>
+                                <option>12:30 PM</option>
+                                <option>1:00 PM</option>
+                                <option>1:30 PM</option>
+                                <option>2:00 PM</option>
+                                <option>7:00 PM</option>
+                                <option>7:30 PM</option>
+                                <option>8:00 PM</option>
+                                <option>8:30 PM</option>
+                                <option>9:00 PM</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Number of Guests</label>
+                            <input type="number" id="res-guests" min="1" max="10" value="2" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Special Requests (Optional)</label>
+                            <textarea id="res-requests" rows="3" placeholder="Any special requests..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="pre-order">
+                                <span>Pre-order food for dine-in</span>
+                            </label>
+                        </div>
+                        <button type="submit" class="btn-primary btn-full">Confirm Reservation</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Screen -->
+    <div id="checkout-screen" class="screen">
+        <div class="checkout-header">
+            <button class="back-btn" onclick="showScreen('restaurant-detail')">←</button>
+            <h2>Checkout</h2>
+        </div>
+        <div class="checkout-content">
+            <div class="checkout-section">
+                <h3>Delivery Address</h3>
+                <input type="text" placeholder="Enter delivery address" id="delivery-address">
+                <button class="btn-link">Use Saved Address</button>
+            </div>
+            <div class="checkout-section">
+                <h3>Order Summary</h3>
+                <div id="order-items">
+                    <!-- Order items -->
+                </div>
+                <div class="price-breakdown">
+                    <div class="price-row">
+                        <span>Subtotal</span>
+                        <span id="subtotal">Rs. 0</span>
+                    </div>
+                    <div class="price-row">
+                        <span>Delivery Fee</span>
+                        <span>Rs. 150</span>
+                    </div>
+                    <div class="price-row total">
+                        <span>Total</span>
+                        <span id="total">Rs. 0</span>
+                    </div>
+                </div>
+            </div>
+            <div class="checkout-section">
+                <h3>Payment Method</h3>
+                <div class="payment-options">
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="card" checked>
+                        <span>💳 Credit Card</span>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="easypaisa">
+                        <span>📱 Easypaisa</span>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="cod">
+                        <span>💰 Cash on Delivery</span>
+                    </label>
+                </div>
+            </div>
+            <button class="btn-primary btn-full checkout-btn" onclick="placeOrder()">Place Order</button>
+        </div>
+    </div>
+
+    <!-- Orders Screen -->
+    <div id="orders-screen" class="screen">
+        <div class="screen-header">
+            <h2>My Orders</h2>
+        </div>
+        <div class="orders-list" id="orders-container">
+            <!-- Orders populated by JS -->
+        </div>
+        <div class="bottom-nav">
+            <button class="nav-item" onclick="showScreen('home-screen')">
+                <span>🏠</span> Home
+            </button>
+            <button class="nav-item active" onclick="showScreen('orders-screen')">
+                <span>📋</span> Orders
+            </button>
+            <button class="nav-item" onclick="showScreen('reservations-screen')">
+                <span>📅</span> Reservations
+            </button>
+            <button class="nav-item" onclick="showScreen('profile-screen')">
+                <span>👤</span> Profile
+            </button>
+        </div>
+    </div>
+
+    <!-- Reservations Screen -->
+    <div id="reservations-screen" class="screen">
+        <div class="screen-header">
+            <h2>My Reservations</h2>
+        </div>
+        <div class="reservations-list" id="reservations-container">
+            <!-- Reservations populated by JS -->
+        </div>
+        <div class="bottom-nav">
+            <button class="nav-item" onclick="showScreen('home-screen')">
+                <span>🏠</span> Home
+            </button>
+            <button class="nav-item" onclick="showScreen('orders-screen')">
+                <span>📋</span> Orders
+            </button>
+            <button class="nav-item active" onclick="showScreen('reservations-screen')">
+                <span>📅</span> Reservations
+            </button>
+            <button class="nav-item" onclick="showScreen('profile-screen')">
+                <span>👤</span> Profile
+            </button>
+        </div>
+    </div>
+
+    <!-- Profile Screen -->
+    <div id="profile-screen" class="screen">
+        <div class="screen-header">
+            <h2>Profile</h2>
+        </div>
+        <div class="profile-content">
+            <div class="profile-header">
+                <div class="profile-avatar">👤</div>
+                <h3>John Doe</h3>
+                <p>john.doe@example.com</p>
+            </div>
+            <div class="profile-menu">
+                <div class="menu-item" onclick="showScreen('orders-screen')">
+                    <span>📋</span> My Orders
+                </div>
+                <div class="menu-item" onclick="showScreen('reservations-screen')">
+                    <span>📅</span> My Reservations
+                </div>
+                <div class="menu-item">
+                    <span>📍</span> Saved Addresses
+                </div>
+                <div class="menu-item">
+                    <span>🔔</span> Notifications
+                </div>
+                <div class="menu-item">
+                    <span>🌙</span> Dark Mode
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="dark-mode">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="menu-item" onclick="showLogin()">
+                    <span>🚪</span> Logout
+                </div>
+            </div>
+        </div>
+        <div class="bottom-nav">
+            <button class="nav-item" onclick="showScreen('home-screen')">
+                <span>🏠</span> Home
+            </button>
+            <button class="nav-item" onclick="showScreen('orders-screen')">
+                <span>📋</span> Orders
+            </button>
+            <button class="nav-item" onclick="showScreen('reservations-screen')">
+                <span>📅</span> Reservations
+            </button>
+            <button class="nav-item active" onclick="showScreen('profile-screen')">
+                <span>👤</span> Profile
+            </button>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal">
+        <div class="modal-content">
+            <div class="success-icon">✅</div>
+            <h3 id="success-title">Success!</h3>
+            <p id="success-message"></p>
+            <button class="btn-primary" onclick="closeModal()">OK</button>
+        </div>
+    </div>
+
+    <!-- Restaurant Dashboard Views -->
+
+    <!-- Restaurant Login -->
+    <div id="restaurant-login" class="screen">
+        <div class="dashboard-login">
+            <div class="dashboard-logo">
+                <h1>Foodpanda+ Partner</h1>
+                <p>Restaurant Dashboard</p>
+            </div>
+            <form class="login-form" onsubmit="restaurantLogin(event)">
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit" class="btn-primary btn-full">Login</button>
+            </form>
+            <p class="switch-link"><a href="#" onclick="showLogin()">← Back to Customer App</a></p>
+        </div>
+    </div>
+
+    <!-- Restaurant Dashboard -->
+    <div id="restaurant-dashboard" class="screen">
+        <div class="dashboard-sidebar">
+            <div class="sidebar-header">
+                <h2>🍽️ My Restaurant</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-link active" onclick="showDashboardScreen('dashboard-overview')">
+                    <span>📊</span> Dashboard
+                </button>
+                <button class="nav-link" onclick="showDashboardScreen('dashboard-reservations')">
+                    <span>📅</span> Reservations
+                </button>
+                <button class="nav-link" onclick="showDashboardScreen('dashboard-orders')">
+                    <span>📦</span> Orders
+                </button>
+                <button class="nav-link" onclick="showDashboardScreen('dashboard-menu')">
+                    <span>🍴</span> Menu
+                </button>
+                <button class="nav-link" onclick="showDashboardScreen('dashboard-analytics')">
+                    <span>📈</span> Analytics
+                </button>
+                <button class="nav-link" onclick="showDashboardScreen('dashboard-settings')">
+                    <span>⚙️</span> Settings
+                </button>
+            </nav>
+        </div>
+        <div class="dashboard-main">
+            <div class="dashboard-header">
+                <h2 id="dashboard-title">Dashboard</h2>
+                <button class="btn-logout" onclick="showRestaurantLogin()">Logout</button>
+            </div>
+            
+            <!-- Dashboard Overview -->
+            <div id="dashboard-overview" class="dashboard-screen active">
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-icon">📦</div>
+                        <div class="kpi-content">
+                            <h3>Today's Orders</h3>
+                            <p class="kpi-value">24</p>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon">📦</div>
+                        <div class="kpi-content">
+                            <h3>Active Pickups</h3>
+                            <p class="kpi-value">8</p>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon">🍽️</div>
+                        <div class="kpi-content">
+                            <h3>Upcoming Reservations</h3>
+                            <p class="kpi-value">12</p>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon">💰</div>
+                        <div class="kpi-content">
+                            <h3>Today's Revenue</h3>
+                            <p class="kpi-value">Rs. 45,000</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="dashboard-charts">
+                    <div class="chart-card">
+                        <h3>Daily Sales</h3>
+                        <div class="chart-placeholder">📊 Chart: Daily Sales Trend</div>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Reservation Trends</h3>
+                        <div class="chart-placeholder">📊 Chart: Reservation Trends</div>
+                    </div>
+                </div>
+                <div class="notifications-panel">
+                    <h3>Recent Notifications</h3>
+                    <div class="notification-item">
+                        <span>🔔</span>
+                        <div>
+                            <strong>New pickup at 7:00 PM</strong>
+                            <p>Order #1234 ready for collection</p>
+                        </div>
+                    </div>
+                    <div class="notification-item">
+                        <span>🍽️</span>
+                        <div>
+                            <strong>Table reserved by Ali</strong>
+                            <p>5 guests on Dec 25, 8:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reservations Management -->
+            <div id="dashboard-reservations" class="dashboard-screen">
+                <div class="dashboard-toolbar">
+                    <h3>Reservations Management</h3>
+                    <div class="filters">
+                        <input type="date" id="res-filter-date">
+                        <select id="res-filter-status">
+                            <option>All</option>
+                            <option>Confirmed</option>
+                            <option>Pending</option>
+                            <option>Cancelled</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="reservations-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date & Time</th>
+                                <th>Customer</th>
+                                <th>Guests</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reservations-table-body">
+                            <tr>
+                                <td>Dec 25, 8:00 PM</td>
+                                <td>Ali Ahmed</td>
+                                <td>5</td>
+                                <td><span class="status-badge confirmed">Confirmed</span></td>
+                                <td>
+                                    <button class="btn-sm">View</button>
+                                    <button class="btn-sm">Modify</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Dec 26, 7:30 PM</td>
+                                <td>Sara Khan</td>
+                                <td>2</td>
+                                <td><span class="status-badge pending">Pending</span></td>
+                                <td>
+                                    <button class="btn-sm btn-primary">Confirm</button>
+                                    <button class="btn-sm">Cancel</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Orders Management -->
+            <div id="dashboard-orders" class="dashboard-screen">
+                <div class="dashboard-toolbar">
+                    <h3>Orders Management</h3>
+                    <div class="order-tabs">
+                        <button class="tab-btn active" onclick="switchOrderTab('delivery')">Delivery</button>
+                        <button class="tab-btn" onclick="switchOrderTab('pickup')">Pickup</button>
+                    </div>
+                </div>
+                <div class="orders-grid" id="dashboard-orders-list">
+                    <div class="order-card">
+                        <div class="order-header">
+                            <strong>Order #1234</strong>
+                            <span class="status-badge preparing">Preparing</span>
+                        </div>
+                        <p>Customer: Ali Ahmed</p>
+                        <p>Items: 2x Pizza, 1x Pasta</p>
+                        <p>Total: Rs. 1,500</p>
+                        <div class="order-actions">
+                            <button class="btn-sm btn-primary" onclick="updateOrderStatus('1234', 'ready')">Mark Ready</button>
+                            <button class="btn-sm">View Details</button>
+                        </div>
+                    </div>
+                    <div class="order-card">
+                        <div class="order-header">
+                            <strong>Order #1235</strong>
+                            <span class="status-badge ready">Ready</span>
+                        </div>
+                        <p>Customer: Sara Khan</p>
+                        <p>Items: 1x Burger, 2x Fries</p>
+                        <p>Total: Rs. 800</p>
+                        <div class="order-actions">
+                            <button class="btn-sm btn-primary" onclick="updateOrderStatus('1235', 'delivered')">Mark Delivered</button>
+                            <button class="btn-sm">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu Management -->
+            <div id="dashboard-menu" class="dashboard-screen">
+                <div class="dashboard-toolbar">
+                    <h3>Menu Management</h3>
+                    <button class="btn-primary" onclick="showAddMenuItem()">+ Add Item</button>
+                </div>
+                <div class="menu-items-grid" id="dashboard-menu-list">
+                    <!-- Menu items populated by JS -->
+                </div>
+            </div>
+
+            <!-- Analytics -->
+            <div id="dashboard-analytics" class="dashboard-screen">
+                <h3>Analytics & Reports</h3>
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h4>Top Selling Items</h4>
+                        <div class="analytics-list">
+                            <div class="analytics-item">
+                                <span>1. Pizza Margherita</span>
+                                <span>120 orders</span>
+                            </div>
+                            <div class="analytics-item">
+                                <span>2. Chicken Burger</span>
+                                <span>95 orders</span>
+                            </div>
+                            <div class="analytics-item">
+                                <span>3. Pasta Carbonara</span>
+                                <span>78 orders</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <h4>Busiest Reservation Times</h4>
+                        <div class="analytics-list">
+                            <div class="analytics-item">
+                                <span>7:00 PM - 8:00 PM</span>
+                                <span>45 reservations</span>
+                            </div>
+                            <div class="analytics-item">
+                                <span>8:00 PM - 9:00 PM</span>
+                                <span>38 reservations</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="export-section">
+                    <button class="btn-primary" onclick="exportReport('pdf')">Export as PDF</button>
+                    <button class="btn-primary" onclick="exportReport('csv')">Export as CSV</button>
+                </div>
+            </div>
+
+            <!-- Settings -->
+            <div id="dashboard-settings" class="dashboard-screen">
+                <h3>Settings</h3>
+                <div class="settings-section">
+                    <h4>Restaurant Profile</h4>
+                    <div class="form-group">
+                        <label>Restaurant Name</label>
+                        <input type="text" value="My Restaurant">
+                    </div>
+                    <div class="form-group">
+                        <label>Address</label>
+                        <input type="text" value="123 Main Street">
+                    </div>
+                    <div class="form-group">
+                        <label>Opening Hours</label>
+                        <input type="text" value="11:00 AM - 11:00 PM">
+                    </div>
+                </div>
+                <div class="settings-section">
+                    <h4>Service Options</h4>
+                    <label class="checkbox-label">
+                        <input type="checkbox" checked> Enable Delivery
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" checked> Enable Pickup
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" checked> Enable Reservations
+                    </label>
+                </div>
+                <button class="btn-primary">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
